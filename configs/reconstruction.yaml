@@ -1,0 +1,49 @@
+preprocessing:
+  video_sample_fps: 10
+  target_yaw_angles: [-90, -60, -45, -30, 0, 30, 45, 60, 90]
+  max_input_images: 16
+  min_image_width: 320
+  min_image_height: 320
+  blur_laplacian_threshold: 42.0
+  min_face_coverage_ratio: 0.08
+  min_brightness: 38.0
+  max_brightness: 235.0
+  pose_tolerances:
+    front:
+      max_abs_yaw: 22.0
+      max_abs_pitch: 24.0
+    right_45:
+      min_abs_yaw: 15.0
+      max_abs_yaw: 70.0
+    left_45:
+      min_abs_yaw: 15.0
+      max_abs_yaw: 70.0
+    right_90:
+      min_abs_yaw: 52.0
+      max_abs_yaw: 105.0
+    left_90:
+      min_abs_yaw: 52.0
+      max_abs_yaw: 105.0
+
+texture:
+  default_resolution: 2048
+  high_quality_resolution: 4096
+  color_correction: true
+  visibility_cos_power: 3.0
+  inpaint_unobserved: true
+
+geometry:
+  default_ipd_mm: 63.0
+  preserve_individual_nose: true
+  complete_full_head: true
+  full_head_completion: true   # HRN full-head 3DMM fit + fused texture for every workflow
+  cheek_jaw_narrowing_pct: 0.0   # optional manual taper after the photo-based fit
+  use_model_evidence: true     # model face geometry / point maps steer the fit
+  model_evidence_weight: 0.05  # strength of the model's face geometry vs photo landmarks/silhouettes
+  hair_volume_iters: 250       # 0 disables silhouette-fitted hair volume (estimated geometry)
+  clean_disconnected_components: true
+
+gpu:
+  single_model_at_a_time: true
+  prefer_bfloat16: true
+  use_inference_mode: true

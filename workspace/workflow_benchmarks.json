@@ -1,0 +1,27 @@
+{
+  "mediapipe_mv_fusion": {
+    "time_sec": 20.46,
+    "vram_mb": 0.0,
+    "updated_at": 1796549127.6781135
+  },
+  "flame_realdenseface": {
+    "time_sec": 40.32,
+    "vram_mb": 1152.8,
+    "updated_at": 1796544129.7127335
+  },
+  "vggtface": {
+    "time_sec": 52.61,
+    "vram_mb": 3756.4,
+    "updated_at": 1796547173.6287699
+  },
+  "uvfacefusion": {
+    "time_sec": 60.16,
+    "vram_mb": 4075.8,
+    "updated_at": 1796551386.8685496
+  },
+  "pixel3dmm_flame": {
+    "time_sec": 32.74,
+    "vram_mb": 0.0,
+    "updated_at": 1796547386.8832517
+  }
+}

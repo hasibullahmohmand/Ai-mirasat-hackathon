@@ -1,0 +1,45 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local model cache, third-party repos & personal subject data (privacy)
+models/
+third_party/
+workspace/uploads/*
+!workspace/uploads/.gitkeep
+workspace/jobs/*
+!workspace/jobs/.gitkeep
+workspace/outputs/*
+!workspace/outputs/.gitkeep
+workspace/workflow_benchmarks.json
+*.part
+*.zip
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.glb
+*.obj
+*.mtl
+
+# Env, lockfiles & logs
+.env
+*.log
+.DS_Store
+.~lock.*#
+
+# Dev benchmark outputs: renders/textures/fits of volunteer faces (personal data)
+workspace/dev/bench/
+workspace/dev/out/
+workspace/dev/*.npz
+workspace/dev/*.jpg
+workspace/dev/*.png

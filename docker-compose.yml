@@ -1,0 +1,83 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: noselab-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_ROOT: /models
+      HF_HOME: /models/cache/huggingface
+      TORCH_HOME: /models/cache/torch
+      MODELSCOPE_CACHE: /models/cache/modelscope
+      XDG_CACHE_HOME: /models/cache
+      DEVICE: cuda
+      PRECISION: auto
+      AUTO_DOWNLOAD: "true"
+      AUTO_DOWNLOAD_MAX_MB: "100"
+      MAX_INPUT_IMAGES: "16"
+      VIDEO_SAMPLE_FPS: "10"
+      TEXTURE_RESOLUTION: "2048"
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+      # Fewer glibc malloc arenas: freed image buffers are reused/returned instead of piling up per thread.
+      MALLOC_ARENA_MAX: "2"
+      PYTHONPATH: /opt/torch_cu130
+      LD_LIBRARY_PATH: /opt/torch_cu130/nvidia/cu13/lib:/opt/torch_cu130/nvidia/cudnn/lib:/opt/torch_cu130/nvidia/cusparselt/lib:/opt/torch_cu130/nvidia/nccl/lib:/opt/torch_cu130/nvidia/nvshmem/lib
+    volumes:
+      - ${HOST_MODELS_DIR:-./models}:/models
+      - ./workspace:/app/workspace
+      - ./configs:/app/configs
+      - ./third_party:/app/third_party:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/torch:/opt/torch_cu130/torch:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/torch-2.11.0.dist-info:/opt/torch_cu130/torch-2.11.0.dist-info:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/torchgen:/opt/torch_cu130/torchgen:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/functorch:/opt/torch_cu130/functorch:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/torchvision:/opt/torch_cu130/torchvision:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/torchvision.libs:/opt/torch_cu130/torchvision.libs:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/torchvision-0.26.0.dist-info:/opt/torch_cu130/torchvision-0.26.0.dist-info:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/nvidia:/opt/torch_cu130/nvidia:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/triton:/opt/torch_cu130/triton:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/triton-3.6.0.dist-info:/opt/torch_cu130/triton-3.6.0.dist-info:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/cuda:/opt/torch_cu130/cuda:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/cuda_bindings-13.2.0.dist-info:/opt/torch_cu130/cuda_bindings-13.2.0.dist-info:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/cuda_pathfinder-1.5.3.dist-info:/opt/torch_cu130/cuda_pathfinder-1.5.3.dist-info:ro
+      - ${HOST_TORCH_SITE:-/data/ML/venv/lib/python3.12/site-packages}/cuda_toolkit-13.0.2.dist-info:/opt/torch_cu130/cuda_toolkit-13.0.2.dist-info:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import json
+          import sys
+          from urllib.request import urlopen
+
+          with urlopen("http://127.0.0.1:8000/api/health", timeout=4) as response:
+              health = json.load(response)
+          if not health["cuda_available"] or health["device_selected"] != "cuda:0":
+              sys.exit("The backend did not select CUDA.")
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: noselab-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy

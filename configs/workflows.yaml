@@ -1,0 +1,278 @@
+workflows:
+  - id: uvfacefusion
+    order: 1
+    name: "UVFaceFusion"
+    provider: "Tsinghua"
+    category: "direct"
+    priority: "S"
+    experimental: false
+    purpose_en: "Primary multi-view facial reconstruction via VGGT + Pixel3DMM UV + neural fusion"
+    purpose_tr: "VGGT + Pixel3DMM UV + nöral füzyon ile birincil çoklu açı yüz rekonstrüksiyonu"
+    dependencies: ["uvfacefusion", "vggt", "pixel3dmm_uv", "facer", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 12
+    estimated_vram_mb: 6100
+    topology_id: "flame_full_uv"
+
+  - id: vggtface
+    order: 2
+    name: "VGGTFace"
+    provider: "Tsinghua"
+    category: "direct"
+    priority: "S"
+    experimental: false
+    purpose_en: "Multi-view topology-aware facial reconstruction via VGGT + Pixel3DMM UV + TopBA"
+    purpose_tr: "VGGT + Pixel3DMM UV + TopBA ile çoklu açı topoloji uyumlu rekonstrüksiyon"
+    dependencies: ["vggtface", "vggt", "pixel3dmm_uv", "facer", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 18
+    estimated_vram_mb: 6200
+    topology_id: "flame_full_uv"
+
+  - id: pixel3dmm_flame
+    order: 3
+    name: "FLAME Landmark & Profile Fit"
+    provider: "TUM"
+    category: "geometry"
+    priority: "S"
+    experimental: false
+    purpose_en: "FLAME head fitted using measured facial landmarks and nose profile contours"
+    purpose_tr: "Ölçülen yüz noktaları ve burun profiliyle FLAME kafa uyumu"
+    dependencies: ["mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 8
+    estimated_vram_mb: 0
+    topology_id: "flame_full_uv"
+
+  - id: maxine
+    order: 4
+    name: "Maxine"
+    provider: "NVIDIA"
+    category: "direct"
+    priority: "S"
+    experimental: false
+    purpose_en: "Fast SDK-based facial mesh reconstruction"
+    purpose_tr: "NVIDIA Maxine SDK tabanlı hızlı yüz ağı rekonstrüksiyonu"
+    dependencies: ["maxine", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 6
+    estimated_vram_mb: 2100
+    topology_id: "flame_full_uv"
+
+  - id: dvlt_pixel3dmm
+    order: 5
+    name: "DVLT + Pixel3DMM"
+    provider: "NVIDIA / TUM"
+    category: "hybrid"
+    priority: "A"
+    experimental: true
+    backbone_id: "dvlt"
+    fitting_id: "pixel3dmm_uv"
+    purpose_en: "Lightweight multi-view reconstruction combining DVLT point maps with Pixel3DMM UV priors"
+    purpose_tr: "DVLT nokta haritaları ve Pixel3DMM UV öncülleri ile hafif çoklu açı rekonstrüksiyon"
+    dependencies: ["dvlt", "pixel3dmm_uv", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 22
+    estimated_vram_mb: 4600
+    topology_id: "flame_full_uv"
+
+  - id: dvlt_maxine
+    order: 6
+    name: "DVLT + Maxine"
+    provider: "NVIDIA"
+    category: "hybrid"
+    priority: "A"
+    experimental: true
+    backbone_id: "dvlt"
+    fitting_id: "maxine"
+    purpose_en: "Hybrid facial reconstruction combining DVLT dense geometry with Maxine registration"
+    purpose_tr: "DVLT yoğun geometrisi ile Maxine kaydını birleştiren hibrit yüz rekonstrüksiyonu"
+    dependencies: ["dvlt", "maxine", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 14
+    estimated_vram_mb: 3800
+    topology_id: "flame_full_uv"
+
+  - id: vggt_gnm
+    order: 7
+    name: "VGGT + GNM Head"
+    provider: "Meta / Google"
+    category: "hybrid"
+    priority: "A"
+    experimental: true
+    backbone_id: "vggt"
+    fitting_id: "gnm"
+    purpose_en: "Personalized full-head reconstruction fitting Google GNM onto VGGT dense geometry"
+    purpose_tr: "VGGT yoğun geometrisi üzerine Google GNM uyumu ile tam kafa rekonstrüksiyonu"
+    dependencies: ["vggt", "gnm", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 32
+    estimated_vram_mb: 6400
+    topology_id: "flame_full_uv"
+
+  - id: dvlt_gnm
+    order: 8
+    name: "DVLT + GNM Head"
+    provider: "NVIDIA / Google"
+    category: "hybrid"
+    priority: "A"
+    experimental: true
+    backbone_id: "dvlt"
+    fitting_id: "gnm"
+    purpose_en: "Lightweight full-head reconstruction pairing DVLT with Google GNM"
+    purpose_tr: "DVLT ve Google GNM ile hafif tam kafa rekonstrüksiyonu"
+    dependencies: ["dvlt", "gnm", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 20
+    estimated_vram_mb: 4200
+    topology_id: "flame_full_uv"
+
+  - id: mapanything_gnm
+    order: 9
+    name: "MapAnything + GNM Head"
+    provider: "Meta / Google"
+    category: "hybrid"
+    priority: "A"
+    experimental: true
+    backbone_id: "mapanything"
+    fitting_id: "gnm"
+    purpose_en: "Metric-scale head reconstruction using MapAnything + GNM fitting"
+    purpose_tr: "MapAnything + GNM ile metrik ölçekli tam kafa rekonstrüksiyonu"
+    dependencies: ["mapanything", "gnm", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 26
+    estimated_vram_mb: 5600
+    topology_id: "flame_full_uv"
+
+  - id: omega_pixel3dmm
+    order: 10
+    name: "VGGT-Omega + Pixel3DMM"
+    provider: "Meta / TUM"
+    category: "hybrid"
+    priority: "A"
+    experimental: true
+    backbone_id: "vggt_omega"
+    fitting_id: "pixel3dmm_uv"
+    purpose_en: "Alternative multi-view reconstruction with VGGT-Omega backbone + Pixel3DMM"
+    purpose_tr: "VGGT-Omega omurgası + Pixel3DMM ile alternatif çoklu açı rekonstrüksiyon"
+    dependencies: ["vggt_omega", "pixel3dmm_uv", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 24
+    estimated_vram_mb: 6200
+    topology_id: "flame_full_uv"
+
+  - id: da3_pixel3dmm
+    order: 11
+    name: "Depth Anything 3 + Pixel3DMM"
+    provider: "ByteDance / TUM"
+    category: "hybrid"
+    priority: "A"
+    experimental: true
+    backbone_id: "da3"
+    fitting_id: "pixel3dmm_uv"
+    purpose_en: "Lightweight geometry reconstruction combining DA3 multi-view depth + Pixel3DMM"
+    purpose_tr: "DA3 çoklu açı derinlik tahmini + Pixel3DMM ile hafif geometri rekonstrüksiyonu"
+    dependencies: ["da3", "pixel3dmm_uv", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 19
+    estimated_vram_mb: 4800
+    topology_id: "flame_full_uv"
+
+  - id: hrn_head
+    order: 12
+    name: "HRN Head Reconstruction"
+    provider: "Alibaba"
+    category: "direct"
+    priority: "A"
+    experimental: false
+    purpose_en: "Textured full-head reconstruction via Hierarchical Representation Network"
+    purpose_tr: "Hiyerarşik Temsil Ağı (HRN) ile dokulu tam kafa rekonstrüksiyonu"
+    dependencies: ["hrn_head", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 25
+    estimated_vram_mb: 4500
+    topology_id: "flame_full_uv"
+
+  - id: flame_realdenseface
+    order: 13
+    name: "FLAME + RealDenseFace"
+    provider: "Research collaborators"
+    category: "direct"
+    priority: "A"
+    experimental: false
+    purpose_en: "Real-time dense UV correspondence and relative-depth FLAME reconstruction"
+    purpose_tr: "Yoğun UV eşleştirme ve göreli derinlik öncülleriyle gerçek zamanlı FLAME rekonstrüksiyonu"
+    dependencies: ["realdenseface", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 16
+    estimated_vram_mb: 4200
+    topology_id: "flame_full_uv"
+
+  - id: mv_hrn
+    order: 14
+    name: "MV-HRN"
+    provider: "Alibaba"
+    category: "direct"
+    priority: "A"
+    experimental: false
+    purpose_en: "Joint multi-view Hierarchical Representation Network identity and facial geometry fitting"
+    purpose_tr: "Çoklu açı ortak HRN kimlik ve yüz geometrisi rekonstrüksiyonu"
+    dependencies: ["mv_hrn", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 28
+    estimated_vram_mb: 4400
+    topology_id: "flame_full_uv"
+
+  - id: topos
+    order: 15
+    name: "TOPOS"
+    provider: "Alibaba"
+    category: "direct"
+    priority: "A"
+    experimental: false
+    purpose_en: "Flow-matching DiT + TOPOS-VAE topology-consistent 3D head generation"
+    purpose_tr: "Akış eşleştirmeli TOPOS-DiT + TOPOS-VAE ile topoloji uyumlu 3D kafa üretimi"
+    dependencies: ["topos", "mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 35
+    estimated_vram_mb: 6500
+    topology_id: "flame_full_uv"
+
+  - id: mediapipe_mv_fusion
+    order: 0
+    name: "NoseLab Photometric Multi-View Head (Built-in)"
+    provider: "NoseLab / MediaPipe"
+    category: "geometry"
+    priority: "S"
+    experimental: false
+    purpose_en: "Zero-setup local multi-view bundle adjustment, profile nose silhouette fitting, and multi-view skin texturing (<15s)"
+    purpose_tr: "Ek ağırlık gerektirmeyen yerel çoklu açı demet ayarı, profil burun silüet uyumu ve çoklu açı ten dokusu (<15 sn)"
+    dependencies: ["mediapipe_face_landmarker"]
+    supported_inputs: ["photos", "photos+video"]
+    estimated_time_sec: 8
+    estimated_vram_mb: 512
+    topology_id: "flame_full_uv"
+
+compatible_experimental:
+  backbones:
+    - id: "vggt"
+      label: "VGGT-1B (Meta)"
+    - id: "dvlt"
+      label: "DVLT (NVIDIA)"
+    - id: "mapanything"
+      label: "MapAnything (Meta)"
+    - id: "vggt_omega"
+      label: "VGGT-Omega (Meta)"
+    - id: "da3"
+      label: "Depth Anything 3 (ByteDance)"
+    - id: "mediapipe_mv"
+      label: "Multi-View PnP + Silhouette (Built-in)"
+  fittings:
+    - id: "pixel3dmm_uv"
+      label: "Pixel3DMM UV + FLAME"
+    - id: "gnm"
+      label: "Google GNM Head"
+    - id: "maxine"
+      label: "NVIDIA Maxine Face Mesh"
+    - id: "canonical_nose_rbf"
+      label: "Canonical Head + Nose Silhouette RBF (Built-in)"

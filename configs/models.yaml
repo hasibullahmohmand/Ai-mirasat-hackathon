@@ -1,0 +1,413 @@
+models:
+  mediapipe_face_landmarker:
+    name: "MediaPipe Face Landmarker"
+    provider: "Google"
+    type: "landmark_detector"
+    repository: "https://github.com/google-ai-edge/mediapipe"
+    device: "cpu"
+    license: "Apache-2.0"
+    commercial_use: true
+    notes: "478 3D facial landmarks + transformation matrix for pose estimation and preprocessing."
+    checkpoints:
+      - filename: "face_landmarker.task"
+        path: "mediapipe/face_landmarker.task"
+        url: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+        size_mb: 3.6
+        required: true
+        auto_download: true
+
+  vggt:
+    name: "VGGT-1B"
+    provider: "Meta"
+    type: "geometry_backbone"
+    repository: "https://github.com/facebookresearch/vggt"
+    third_party_dir: "third_party/vggt"
+    device: "cuda"
+    min_vram_mb: 5500
+    license: "VGGT Non-Commercial (Commercial variant available at facebook/VGGT-1B-Commercial)"
+    commercial_use: false
+    notes: "Commercial checkpoint facebook/VGGT-1B-Commercial available with automated Hugging Face terms acceptance."
+    checkpoints:
+      - filename: "vggt_weights.pt"
+        path: "vggt/vggt_weights.pt"
+        url: "https://huggingface.co/facebook/VGGT-1B/resolve/main/model.pt"
+        size_mb: 4700
+        required: true
+        auto_download: false
+
+  pixel3dmm_uv:
+    name: "Pixel3DMM UV"
+    provider: "TUM"
+    type: "facial_correspondence"
+    repository: "https://github.com/SimonGiebenhain/pixel3dmm"
+    third_party_dir: "third_party/pixel3dmm"
+    device: "cuda"
+    min_vram_mb: 3200
+    license: "TUM Non-Commercial Research License"
+    commercial_use: false
+    checkpoints:
+      - filename: "uv.ckpt"
+        path: "pixel3dmm/uv.ckpt"
+        url: "https://huggingface.co/SimonGiebenhain/Pixel3dmm/resolve/main/uv.ckpt"
+        size_mb: 2100
+        required: true
+        auto_download: false
+
+  pixel3dmm_normals:
+    name: "Pixel3DMM Normals"
+    provider: "TUM"
+    type: "facial_correspondence"
+    repository: "https://github.com/SimonGiebenhain/pixel3dmm"
+    third_party_dir: "third_party/pixel3dmm"
+    device: "cuda"
+    min_vram_mb: 3200
+    license: "TUM Non-Commercial Research License"
+    commercial_use: false
+    checkpoints:
+      - filename: "normals.ckpt"
+        path: "pixel3dmm/normals.ckpt"
+        url: "https://huggingface.co/SimonGiebenhain/Pixel3dmm/resolve/main/normals.ckpt"
+        size_mb: 1400
+        required: true
+        auto_download: false
+
+  facer:
+    name: "FaRL / Facer Face Parsing"
+    provider: "FacePerceiver"
+    type: "face_parsing"
+    repository: "https://github.com/FacePerceiver/facer"
+    device: "cuda"
+    min_vram_mb: 1200
+    license: "MIT"
+    commercial_use: true
+    checkpoints:
+      - filename: "face_parsing.farl.celebm.main_ema_181500_jit.pt"
+        path: "facer/face_parsing.farl.celebm.main_ema_181500_jit.pt"
+        url: "https://github.com/FacePerceiver/facer/releases/download/models-v1/face_parsing.farl.celebm.main_ema_181500_jit.pt"
+        size_mb: 617
+        required: true
+        auto_download: false
+
+  mica:
+    name: "MICA Identity Shape Prior"
+    notes: "Identity-shape checkpoint only. No MICA reconstruction workflow is connected yet. Native MICA also needs its inference code, aligned ArcFace inputs and FLAME shape basis."
+    provider: "Max Planck Institute"
+    type: "facial_fitting"
+    repository: "https://github.com/Zielon/MICA"
+    device: "cuda"
+    min_vram_mb: 2000
+    license: "Non-Commercial Research License"
+    commercial_use: false
+    checkpoints:
+      - filename: "mica.tar"
+        path: "mica/mica.tar"
+        download_page: "https://keeper.mpdl.mpg.de/d/db112063bf4d43a6b17f/"
+        size_mb: 440
+        required: true
+        requires_manual: true
+
+  insightface:
+    name: "InsightFace AntelopeV2"
+    provider: "InsightFace"
+    type: "face_recognition"
+    repository: "https://github.com/deepinsight/insightface"
+    device: "cuda"
+    min_vram_mb: 1000
+    license: "Non-Commercial Research (weights)"
+    commercial_use: false
+    checkpoints:
+      - filename: "antelopev2.zip"
+        path: "insightface/antelopev2.zip"
+        download_page: "https://github.com/deepinsight/insightface/tree/master/python-package"
+        size_mb: 360
+        required: false
+        requires_manual: true
+
+  flame_2023_open:
+    name: "FLAME 2023 Open"
+    provider: "Max Planck Institute"
+    type: "head_template"
+    repository: "https://flame.is.tue.mpg.de/"
+    device: "cpu"
+    license: "CC-BY-4.0 (FLAME2023_Open)"
+    commercial_use: true
+    notes: "Open head topology template (5023 vertices). Register free account on flame.is.tue.mpg.de to download."
+    checkpoints:
+      - filename: "flame2023_Open.pkl"
+        path: "flame/FLAME2023_Open/flame2023_Open.pkl"
+        download_page: "https://flame.is.tue.mpg.de/download.php"
+        size_mb: 98
+        required: true
+        requires_auth: true
+        requires_manual: true
+
+  uvfacefusion:
+    name: "UVFaceFusion"
+    provider: "Tsinghua"
+    type: "mesh_reconstruction"
+    repository: "https://github.com/grignarder/UVFaceFusion"
+    third_party_dir: "third_party/uvfacefusion"
+    device: "cuda"
+    min_vram_mb: 6000
+    license: "Tsinghua Academic / Research License"
+    commercial_use: false
+    dependencies:
+      - vggt
+      - pixel3dmm_uv
+      - facer
+    checkpoints:
+      - filename: "fusion_net.pth"
+        path: "uvfacefusion/fusion_net.pth"
+        download_page: "https://cloud.tsinghua.edu.cn/f/a76f042852bb4191bf2f/"
+        size_mb: 1400
+        required: true
+        requires_manual: true
+
+  vggtface:
+    name: "VGGTFace"
+    provider: "Tsinghua"
+    type: "mesh_reconstruction"
+    repository: "https://github.com/grignarder/vggtface"
+    third_party_dir: "third_party/vggtface"
+    device: "cuda"
+    min_vram_mb: 6000
+    license: "Tsinghua Academic / Research License"
+    commercial_use: false
+    dependencies:
+      - vggt
+      - pixel3dmm_uv
+      - facer
+    checkpoints:
+      - filename: "vggt_weights.pt"
+        path: "vggt/vggt_weights.pt"
+        download_page: "https://github.com/grignarder/vggtface"
+        size_mb: 4700
+        required: true
+        requires_manual: true
+
+  maxine:
+    name: "NVIDIA Maxine AR Face Mesh"
+    provider: "NVIDIA"
+    type: "facial_fitting"
+    repository: "https://github.com/NVIDIA-Maxine/Maxine-AR-SDK"
+    device: "cuda"
+    min_vram_mb: 2000
+    license: "NVIDIA Maxine SDK EULA (Proprietary)"
+    commercial_use: true
+    requires_native_sdk: "libnvARPose.so"
+    notes: "Requires NVIDIA Maxine AR SDK native shared libraries installed under /models/maxine/sdk or system LD_LIBRARY_PATH."
+    checkpoints:
+      - filename: "nvARPose_models.trt"
+        path: "maxine/features/nvARPose_models.trt"
+        download_page: "https://developer.nvidia.com/maxine"
+        size_mb: 350
+        required: true
+        requires_auth: true
+        requires_manual: true
+
+  dvlt:
+    name: "DVLT (Déjà View Looped Transformer)"
+    provider: "NVIDIA"
+    type: "geometry_backbone"
+    repository: "https://github.com/nv-tlabs/dvlt"
+    third_party_dir: "third_party/dvlt"
+    device: "cuda"
+    min_vram_mb: 3200
+    license: "NVIDIA Source Code License (Non-Commercial)"
+    commercial_use: false
+    checkpoints:
+      - filename: "model.safetensors"
+        path: "dvlt/model.safetensors"
+        url: "https://huggingface.co/nvidia/dvlt/resolve/main/model.safetensors"
+        size_mb: 480
+        required: true
+        auto_download: false
+      - filename: "config.json"
+        path: "dvlt/config.json"
+        url: "https://huggingface.co/nvidia/dvlt/resolve/main/config.json"
+        size_mb: 0.05
+        required: true
+        auto_download: true
+
+  gnm:
+    name: "GNM (Generative Anthropometric Head Model)"
+    provider: "Google"
+    type: "head_template"
+    repository: "https://github.com/google/GNM"
+    third_party_dir: "third_party/gnm"
+    device: "cuda"
+    min_vram_mb: 2500
+    license: "Apache-2.0 / Google GNM License"
+    commercial_use: true
+    checkpoints:
+      - filename: "gnm_head.npz"
+        path: "gnm/gnm_head.npz"
+        download_page: "https://github.com/google/GNM"
+        size_mb: 51
+        required: true
+        requires_manual: true
+
+  mapanything:
+    name: "MapAnything"
+    provider: "Meta"
+    type: "geometry_backbone"
+    repository: "https://github.com/facebookresearch/map-anything"
+    third_party_dir: "third_party/mapanything"
+    device: "cuda"
+    min_vram_mb: 5000
+    license: "Apache-2.0"
+    commercial_use: true
+    checkpoints:
+      - filename: "mapanythingmodel.safetensors"
+        path: "mapanything/mapanythingmodel.safetensors"
+        url: "https://huggingface.co/facebook/map-anything/resolve/main/model.safetensors"
+        size_mb: 4600
+        required: true
+        auto_download: false
+
+  vggt_omega:
+    name: "VGGT-Omega"
+    provider: "Meta"
+    type: "geometry_backbone"
+    repository: "https://github.com/facebookresearch/vggt-omega"
+    third_party_dir: "third_party/vggt_omega"
+    device: "cuda"
+    min_vram_mb: 5500
+    license: "Meta Research License"
+    commercial_use: false
+    checkpoints:
+      - filename: "vggt_omega.pt"
+        path: "vggt_omega/vggt_omega.pt"
+        url: "https://huggingface.co/facebook/VGGT-Omega/resolve/main/vggt_omega_1b_512.pt"
+        size_mb: 5100
+        required: true
+        auto_download: false
+
+  da3:
+    name: "Depth Anything 3 (DA3-Metric-Large)"
+    provider: "ByteDance"
+    type: "geometry_backbone"
+    repository: "https://github.com/ByteDance-Seed/Depth-Anything-3"
+    third_party_dir: "third_party/depth_anything_3"
+    device: "cuda"
+    min_vram_mb: 3500
+    license: "Apache-2.0"
+    commercial_use: true
+    checkpoints:
+      - filename: "model.safetensors"
+        path: "da3/model.safetensors"
+        url: "https://huggingface.co/depth-anything/DA3METRIC-LARGE/resolve/main/model.safetensors"
+        size_mb: 517
+        required: true
+        auto_download: false
+
+  hrn_head:
+    name: "HRN Head Reconstruction"
+    provider: "Alibaba"
+    type: "mesh_reconstruction"
+    repository: "https://github.com/youngLBW/HRN"
+    third_party_dir: "third_party/hrn"
+    device: "cuda"
+    min_vram_mb: 4000
+    license: "Apache-2.0 (code) / Research Weights"
+    commercial_use: false
+    checkpoints:
+      - filename: "pytorch_model.pt"
+        path: "hrn_head/pytorch_model.pt"
+        download_page: "https://github.com/youngLBW/HRN"
+        size_mb: 276
+        required: true
+        requires_manual: true
+      - filename: "large_base_net.pth"
+        path: "hrn_head/large_base_net.pth"
+        download_page: "https://github.com/youngLBW/HRN"
+        size_mb: 27
+        required: true
+        requires_manual: true
+
+  mv_hrn:
+    name: "MV-HRN Multi-View Head Reconstruction"
+    provider: "Alibaba"
+    type: "mesh_reconstruction"
+    repository: "https://github.com/youngLBW/HRN"
+    third_party_dir: "third_party/hrn"
+    device: "cuda"
+    min_vram_mb: 4200
+    license: "Apache-2.0 (code) / Research Weights"
+    commercial_use: false
+    notes: "Reuses local HRN checkpoints in /models/hrn_head/ with joint multi-view BFM fitting."
+    checkpoints:
+      - filename: "pytorch_model.pt"
+        path: "hrn_head/pytorch_model.pt"
+        download_page: "https://github.com/youngLBW/HRN"
+        size_mb: 276
+        required: true
+        requires_manual: true
+      - filename: "large_base_net.pth"
+        path: "hrn_head/large_base_net.pth"
+        download_page: "https://github.com/youngLBW/HRN"
+        size_mb: 27
+        required: true
+        requires_manual: true
+
+  realdenseface:
+    name: "RealDenseFace (DINOv3 Dense UV + FLAME)"
+    provider: "Research collaborators"
+    type: "facial_fitting"
+    repository: "https://github.com/gapszju/RealDenseFace"
+    third_party_dir: "third_party/RealDenseFace"
+    device: "cuda"
+    min_vram_mb: 4200
+    license: "MIT / Research Weights (FLAME2023 separate license when enabled)"
+    commercial_use: false
+    notes: "Uses RealDenseFace dense UV + relative depth priors; automatically refines parametric FLAME2023 if installed under /models/flame/."
+    checkpoints:
+      - filename: "vitb.pth"
+        path: "realdenseface/vitb.pth"
+        url: "https://huggingface.co/LinzhouLi/RealDenseFace/resolve/main/weights/realdenseface/vitb.pth"
+        size_mb: 904.5
+        required: true
+        auto_download: false
+      - filename: "face_box.pth"
+        path: "realdenseface/face_box.pth"
+        url: "https://huggingface.co/LinzhouLi/RealDenseFace/resolve/main/weights/facebox/face_box.pth"
+        size_mb: 4.18
+        required: true
+        auto_download: false
+      - filename: "flame_assets.npz"
+        path: "realdenseface/flame_assets.npz"
+        url: "https://huggingface.co/LinzhouLi/RealDenseFace/resolve/main/weights/flame/flame_assets.npz"
+        size_mb: 0.38
+        required: true
+        auto_download: false
+
+  topos:
+    name: "TOPOS (VAE + Flow-Matching DiT)"
+    provider: "Alibaba"
+    type: "mesh_reconstruction"
+    repository: "https://github.com/ymxbj/TOPOS"
+    third_party_dir: "third_party/topos"
+    device: "cuda"
+    min_vram_mb: 6500
+    license: "MIT"
+    commercial_use: true
+    notes: "Requires DINOv2 ViT-L/14 (reg4) image encoder plus TOPOS-VAE and TOPOS-DiT checkpoints from the official Google Drive links."
+    checkpoints:
+      - filename: "dinov2_vitl14_reg4_pretrain.pth"
+        path: "topos/dinov2_vitl14_reg4_pretrain.pth"
+        url: "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_reg4_pretrain.pth"
+        size_mb: 1161.2
+        required: true
+        auto_download: false
+      - filename: "TOPOS-VAE.model.pth"
+        path: "topos/TOPOS-VAE.model.pth"
+        download_page: "https://drive.google.com/file/d/1yEQIHQAXomgNVJ8chkuNc34RgF5rotoJ/view?usp=sharing"
+        size_mb: 450
+        required: true
+        requires_manual: true
+      - filename: "TOPOS-DiT.model.pth"
+        path: "topos/TOPOS-DiT.model.pth"
+        download_page: "https://drive.google.com/file/d/1VwiVdPYXJM4gnPbwo8SGCI4og2G1zeul/view?usp=sharing"
+        size_mb: 1500
+        required: true
+        requires_manual: true

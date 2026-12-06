@@ -1,0 +1,192 @@
+tools:
+  - id: dorsal_hump
+    order: 1
+    name_en: "Dorsal hump"
+    name_tr: "Burun sırtı kemeri"
+    unit: "mm"
+    min: -4.0
+    max: 2.0
+    step: 0.1
+    default: 0.0
+    priority: "mandatory"
+    reference_view: "right_profile"
+    secondary_view: "left_profile"
+    symmetric: true
+    description_en: "Reduces or augments the bony-cartilaginous dorsal bridge hump visible in profile."
+    description_tr: "Yandan bakınca görünen burun sırtı kemerini azaltır veya artırır."
+
+  - id: tip_projection
+    order: 2
+    name_en: "Tip projection"
+    name_tr: "Burun ucu çıkıklığı"
+    unit: "mm"
+    min: -4.0
+    max: 4.0
+    step: 0.1
+    default: 0.0
+    priority: "mandatory"
+    reference_view: "right_profile"
+    secondary_view: "bottom"
+    symmetric: true
+    description_en: "Moves the nasal tip anteriorly forward or posteriorly back relative to the face."
+    description_tr: "Burun ucunu yüzden öne çıkarır veya geri çeker."
+
+  - id: tip_rotation
+    order: 3
+    name_en: "Tip rotation"
+    name_tr: "Burun ucu kalkıklığı"
+    unit: "deg"
+    min: -15.0
+    max: 15.0
+    step: 0.5
+    default: 0.0
+    priority: "mandatory"
+    reference_view: "right_profile"
+    secondary_view: "left_profile"
+    symmetric: true
+    description_en: "Rotates the nasal tip upward or downward, altering the nasolabial angle."
+    description_tr: "Burun ucunu yukarı kaldırır veya aşağı indirir; burun-üst dudak açısını değiştirir."
+
+  - id: tip_width
+    order: 4
+    name_en: "Tip width"
+    name_tr: "Burun ucu genişliği"
+    unit: "mm"
+    min: -3.0
+    max: 1.0
+    step: 0.1
+    default: 0.0
+    priority: "mandatory"
+    reference_view: "front"
+    secondary_view: "bottom"
+    symmetric: true
+    description_en: "Refines or widens the bulbous nasal tip domes symmetrically."
+    description_tr: "Yuvarlak burun ucunu simetrik olarak inceltir veya genişletir."
+
+  - id: alar_base_width
+    order: 5
+    name_en: "Alar base width"
+    name_tr: "Kanat tabanı genişliği"
+    unit: "mm"
+    min: -4.0
+    max: 2.0
+    step: 0.1
+    default: 0.0
+    priority: "mandatory"
+    reference_view: "bottom"
+    secondary_view: "front"
+    symmetric: true
+    description_en: "Narrows or widens where the nasal wings meet the cheek base."
+    description_tr: "Burun kanatlarının yüze birleştiği taban genişliğini değiştirir."
+
+  - id: bridge_width
+    order: 6
+    name_en: "Bridge width"
+    name_tr: "Burun sırtı genişliği"
+    unit: "mm"
+    min: -3.7
+    max: 3.7
+    step: 0.1
+    default: 0.0
+    priority: "mandatory"
+    reference_view: "front"
+    secondary_view: "right_diagonal"
+    symmetric: true
+    description_en: "Adjusts the bony nasal bridge width seen in frontal view."
+    description_tr: "Önden bakışta burun sırtı çizgisinin genişliğini ayarlar."
+
+  - id: radix_height
+    order: 7
+    name_en: "Radix height"
+    name_tr: "Burun kökü"
+    unit: "mm"
+    min: -3.0
+    max: 3.0
+    step: 0.1
+    default: 0.0
+    priority: "additional"
+    reference_view: "right_profile"
+    secondary_view: "left_profile"
+    symmetric: true
+    description_en: "Raises or lowers the nasal starting point between the eyes."
+    description_tr: "Gözler arasındaki burun başlangıç noktasının (kök) yüksekliğini ayarlar."
+
+  - id: nose_length
+    order: 8
+    name_en: "Nose length"
+    name_tr: "Burun uzunluğu"
+    unit: "mm"
+    min: -5.0
+    max: 5.0
+    step: 0.1
+    default: 0.0
+    priority: "additional"
+    reference_view: "right_profile"
+    secondary_view: "front"
+    symmetric: true
+    description_en: "Shortens or lengthens the nose along the radix-to-tip axis."
+    description_tr: "Burun kökünden ucuna olan uzunluğu kısaltır veya uzatır."
+
+  - id: columella
+    order: 9
+    name_en: "Columella"
+    name_tr: "Delikler arası köprü"
+    unit: "mm"
+    min: -3.0
+    max: 3.0
+    step: 0.1
+    default: 0.0
+    priority: "additional"
+    reference_view: "right_profile"
+    secondary_view: "bottom"
+    symmetric: true
+    description_en: "Adjusts columellar show and inferior bridge prominence between nostrils."
+    description_tr: "Burun delikleri arasındaki köprünün yandan görünürlüğünü ayarlar."
+
+  - id: nostril_flare
+    order: 10
+    name_en: "Nostril flare"
+    name_tr: "Kanat açıklığı"
+    unit: "mm"
+    min: -2.0
+    max: 2.0
+    step: 0.1
+    default: 0.0
+    priority: "additional"
+    reference_view: "bottom"
+    secondary_view: "front"
+    symmetric: true
+    description_en: "Controls outward lateral curvature of the alar rims and nostrils."
+    description_tr: "Burun deliklerinin ve kanat kenarlarının dışa açıklığını düzenler."
+
+  - id: crooked_nose_correction
+    order: 11
+    name_en: "Crooked nose correction"
+    name_tr: "Eğrilik düzeltme"
+    unit: "mm"
+    min: -3.0
+    max: 3.0
+    step: 0.1
+    default: 0.0
+    priority: "additional"
+    reference_view: "front"
+    secondary_view: "bottom"
+    symmetric: false
+    description_en: "Shifts and straightens a deviated nasal pyramid smoothly left or right toward the facial midline."
+    description_tr: "Eğri burnu yüzün orta çizgisine doğru sağa veya sola yumuşakça hizalar."
+
+  - id: supratip_break
+    order: 12
+    name_en: "Supratip break"
+    name_tr: "Uç üstü çukurluğu"
+    unit: "mm"
+    min: -2.0
+    max: 2.0
+    step: 0.1
+    default: 0.0
+    priority: "additional"
+    reference_view: "right_diagonal"
+    secondary_view: "right_profile"
+    symmetric: true
+    description_en: "Sculpts the subtle depression directly above the nasal tip."
+    description_tr: "Burun ucunun hemen üstündeki hafif çukurluğu şekillendirir."

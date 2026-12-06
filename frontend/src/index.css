@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #0B1117;
+  --bg-surface: #111827;
+  --bg-elevated: #182230;
+  --border-subtle: #243244;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --color-primary: #0891B2;
+  --color-primary-bright: #22D3EE;
+  --color-accent: #16A34A;
+  --color-accent-bright: #22C55E;
+  --color-destructive: #DC2626;
+  --color-warning: #F59E0B;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #F0FDFA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #E8F1F6;
+  --border-subtle: #CCFBF1;
+  --text-primary: #134E4A;
+  --text-secondary: #475569;
+  --color-primary: #0891B2;
+  --color-primary-bright: #0284C7;
+  --color-accent: #16A34A;
+  --color-accent-bright: #15803D;
+  --color-destructive: #DC2626;
+  --color-warning: #D97706;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Noto Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: "Figtree", "Noto Sans", system-ui, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+[role="button"],
+a,
+input[type="range"],
+select {
+  cursor: pointer;
+}
+
+button:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-primary-bright);
+  outline-offset: 2px;
+}
+
+/* Accessible clinical range slider */
+input[type="range"].clinical-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  transition: background 150ms ease;
+}
+
+input[type="range"].clinical-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-primary-bright);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 120ms ease;
+}
+
+input[type="range"].clinical-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].clinical-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-primary-bright);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

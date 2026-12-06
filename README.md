@@ -2,7 +2,7 @@
 
 Local GPU web application that turns phone photos or a short head-turn video into a personalized, textured 3D head, then lets you reshape the nose in real time in millimetres and degrees.
 
-**Team:** [Takım adı] · [Ad Soyad · Ad Soyad · Ad Soyad · Ad Soyad] · **Repo:** [Repo linki]
+**Team:** Mirasat · Muhammed Taha Kızıkoğlu - Hasibullah Mohmand - Ömer Faruk Güler 
 
 ### Özet (TR)
 
